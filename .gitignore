@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+.venv/
+samples.db
+*.wav
+*.mp3
+*.bak*

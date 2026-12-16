@@ -1,0 +1,313 @@
+{
+ "name": "own-masters",
+ "n": 8,
+ "tracks": [
+  {
+   "file": "Pink Waters 2.0 MASTERED.wav",
+   "seconds": 150.0,
+   "bal": {
+    "sub": -3.4,
+    "bass": -6.6,
+    "low": -9.9,
+    "lowmid": -10.9,
+    "mid": -9.1,
+    "presence": -19.6,
+    "high": -22.3,
+    "air": -28.1
+   },
+   "centroid_hz": 282.0,
+   "lufs": -13.67,
+   "tp": -0.99,
+   "lu_spread": 4.9,
+   "crest": 13.6,
+   "corr": 0.873,
+   "corr_low": 0.977,
+   "side_db": -11.7,
+   "bpm": 122.3,
+   "hat_per_beat": 3.07,
+   "bass_decay_s": 0.57,
+   "bass_hits_per_beat": 1.35,
+   "contour_std_db": 1.8
+  },
+  {
+   "file": "great dane - NSAI master.wav",
+   "seconds": 150.0,
+   "bal": {
+    "sub": -0.7,
+    "bass": -13.3,
+    "low": -13.1,
+    "lowmid": -18.9,
+    "mid": -19.2,
+    "presence": -26.5,
+    "high": -18.9,
+    "air": -19.7
+   },
+   "centroid_hz": 298.0,
+   "lufs": -9.7,
+   "tp": -0.92,
+   "lu_spread": 7.4,
+   "crest": 7.4,
+   "corr": 0.953,
+   "corr_low": 0.971,
+   "side_db": -16.2,
+   "bpm": 133.9,
+   "hat_per_beat": 2.39,
+   "bass_decay_s": 0.71,
+   "bass_hits_per_beat": 1.52,
+   "contour_std_db": 2.7
+  },
+  {
+   "file": "i aint think much about it - mastered.wav",
+   "seconds": 108.8,
+   "bal": {
+    "sub": -12.1,
+    "bass": -8.2,
+    "low": -3.5,
+    "lowmid": -11.7,
+    "mid": -7.0,
+    "presence": -17.6,
+    "high": -15.1,
+    "air": -15.0
+   },
+   "centroid_hz": 968.0,
+   "lufs": -12.61,
+   "tp": -0.53,
+   "lu_spread": 4.0,
+   "crest": 14.1,
+   "corr": 0.722,
+   "corr_low": 0.911,
+   "side_db": -7.5,
+   "bpm": 97.0,
+   "hat_per_beat": 3.48,
+   "bass_decay_s": 0.2,
+   "bass_hits_per_beat": 1.9,
+   "contour_std_db": 0.6
+  },
+  {
+   "file": "Casket Full of Racks.wav",
+   "seconds": 73.8,
+   "bal": {
+    "sub": -1.5,
+    "bass": -7.9,
+    "low": -12.1,
+    "lowmid": -20.1,
+    "mid": -15.3,
+    "presence": -19.8,
+    "high": -18.2,
+    "air": -24.7
+   },
+   "centroid_hz": 274.0,
+   "lufs": -13.54,
+   "tp": -3.14,
+   "lu_spread": 13.0,
+   "crest": 10.3,
+   "corr": 0.949,
+   "corr_low": 0.967,
+   "side_db": -15.8,
+   "bpm": 137.2,
+   "hat_per_beat": 2.28,
+   "bass_decay_s": 0.72,
+   "bass_hits_per_beat": 1.22,
+   "contour_std_db": 2.8
+  },
+  {
+   "file": "villas on mars .wav",
+   "seconds": 150.0,
+   "bal": {
+    "sub": -1.7,
+    "bass": -7.6,
+    "low": -12.9,
+    "lowmid": -13.5,
+    "mid": -13.0,
+    "presence": -21.8,
+    "high": -27.9,
+    "air": -28.5
+   },
+   "centroid_hz": 159.0,
+   "lufs": -15.54,
+   "tp": -4.76,
+   "lu_spread": 8.3,
+   "crest": 10.2,
+   "corr": 0.98,
+   "corr_low": 0.995,
+   "side_db": -19.9,
+   "bpm": 71.2,
+   "hat_per_beat": 3.71,
+   "bass_decay_s": 0.25,
+   "bass_hits_per_beat": 2.66,
+   "contour_std_db": 3.0
+  },
+  {
+   "file": "couchie bass .wav",
+   "seconds": 150.0,
+   "bal": {
+    "sub": -2.2,
+    "bass": -7.7,
+    "low": -12.4,
+    "lowmid": -12.4,
+    "mid": -9.9,
+    "presence": -21.0,
+    "high": -25.6,
+    "air": -27.3
+   },
+   "centroid_hz": 234.0,
+   "lufs": -16.1,
+   "tp": -4.91,
+   "lu_spread": 8.6,
+   "crest": 11.6,
+   "corr": 0.865,
+   "corr_low": 0.969,
+   "side_db": -11.4,
+   "bpm": 104.2,
+   "hat_per_beat": 3.32,
+   "bass_decay_s": 0.76,
+   "bass_hits_per_beat": 1.75,
+   "contour_std_db": 2.4
+  },
+  {
+   "file": "kneed da dough .wav",
+   "seconds": 150.0,
+   "bal": {
+    "sub": -1.2,
+    "bass": -10.7,
+    "low": -11.7,
+    "lowmid": -15.9,
+    "mid": -13.4,
+    "presence": -22.4,
+    "high": -20.7,
+    "air": -27.5
+   },
+   "centroid_hz": 201.0,
+   "lufs": -15.24,
+   "tp": -5.16,
+   "lu_spread": 5.3,
+   "crest": 9.5,
+   "corr": 0.892,
+   "corr_low": 0.924,
+   "side_db": -12.4,
+   "bpm": 125.0,
+   "hat_per_beat": 2.56,
+   "bass_decay_s": 0.58,
+   "bass_hits_per_beat": 1.41,
+   "contour_std_db": 1.9
+  },
+  {
+   "file": "im trilla killa .wav",
+   "seconds": 108.5,
+   "bal": {
+    "sub": -1.3,
+    "bass": -10.6,
+    "low": -11.3,
+    "lowmid": -19.5,
+    "mid": -12.5,
+    "presence": -18.1,
+    "high": -20.7,
+    "air": -21.1
+   },
+   "centroid_hz": 322.0,
+   "lufs": -14.47,
+   "tp": -3.96,
+   "lu_spread": 3.9,
+   "crest": 10.4,
+   "corr": 0.994,
+   "corr_low": 0.998,
+   "side_db": -24.8,
+   "bpm": 68.6,
+   "hat_per_beat": 4.95,
+   "bass_decay_s": 0.45,
+   "bass_hits_per_beat": 2.58,
+   "contour_std_db": 1.1
+  }
+ ],
+ "agg": {
+  "lufs": {
+   "mean": -13.859,
+   "std": 1.908
+  },
+  "lu_spread": {
+   "mean": 6.925,
+   "std": 2.878
+  },
+  "crest": {
+   "mean": 10.887,
+   "std": 2.041
+  },
+  "corr": {
+   "mean": 0.903,
+   "std": 0.082
+  },
+  "corr_low": {
+   "mean": 0.964,
+   "std": 0.029
+  },
+  "side_db": {
+   "mean": -14.963,
+   "std": 5.111
+  },
+  "hat_per_beat": {
+   "mean": 3.22,
+   "std": 0.817
+  },
+  "bass_decay_s": {
+   "mean": 0.53,
+   "std": 0.2
+  },
+  "bass_hits_per_beat": {
+   "mean": 1.799,
+   "std": 0.516
+  },
+  "centroid_hz": {
+   "mean": 342.25,
+   "std": 241.731
+  },
+  "contour_std_db": {
+   "mean": 2.038,
+   "std": 0.798
+  },
+  "bal": {
+   "sub": {
+    "mean": -3.0,
+    "std": 3.5
+   },
+   "bass": {
+    "mean": -9.1,
+    "std": 2.1
+   },
+   "low": {
+    "mean": -10.9,
+    "std": 2.9
+   },
+   "lowmid": {
+    "mean": -15.4,
+    "std": 3.5
+   },
+   "mid": {
+    "mean": -12.4,
+    "std": 3.6
+   },
+   "presence": {
+    "mean": -20.9,
+    "std": 2.6
+   },
+   "high": {
+    "mean": -21.2,
+    "std": 3.8
+   },
+   "air": {
+    "mean": -24.0,
+    "std": 4.6
+   }
+  },
+  "bpm": [
+   122.3,
+   133.9,
+   97.0,
+   137.2,
+   71.2,
+   104.2,
+   125.0,
+   68.6
+  ]
+ },
+ "note": "Your own masters (with vocals). Analysis only."
+}
