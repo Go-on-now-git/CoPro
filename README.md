@@ -16,6 +16,7 @@ No cloud APIs, no AI-generated audio, no subscriptions. CoPro composes the arran
 | **Mix and master** | Mono safety on the low end, tone-match toward a measured reference profile, then a limiter to -11 LUFS with true peak at or below -1 dBTP. |
 | **Session** | A headless Ardour 9 Lua build writes colored stems, a BEAT BUS with glue compression, plate and delay returns, markers and a loop range. |
 | **Vocals** | A REC-only track at the top, then LEAD VOX, hard-panned L/R doubles, ADLIBS, L/R adlibs, and L/R BG harmonies. All share one mic input, so Ardour's native stacked takes drop to whichever tracks are armed. |
+| **Library** | A searchable catalogue of the sample packs (type, BPM, key, tone, length). "Similar sounds" ranks by spectral centroid, length, level, key and tempo. A small read-only server binds to the Tailscale IP only, so it works from a phone. Audio can be dropped or uploaded in, and H6 recordings can be imported. Your own recordings go in a separate index and are never used as source material. |
 | **Check** | A quality gate measures the result: mix and bass correlation, mono-sum loss, clipping, LUFS and true peak, and whether the hook lifts over the verse. It FAILs on bad numbers instead of claiming it sounds good. |
 
 ## Engineering notes
@@ -36,6 +37,7 @@ beatlab/              synth voices, Ardour helpers, plugin database, channel-str
 ardour/               Ardour Lua actions (REC/take setup, vocal stack)
 profiles/             measured reference profiles (JSON)
 docs/                 reference-data notes
+systemd/              user unit for the library server
 agent/copro.md        the OpenCode agent definition that drives the CLI
 ```
 
@@ -50,6 +52,8 @@ copro new gucci-trap --seed 3                  # compose, render, build session,
 copro vary <beat> --part 808                   # re-roll one part into a new snapshot
 copro check <beat>                             # quality gate
 copro vox ~/Music/CoPro/v2/<beat>              # add the vocal stack to an existing session
+copro library serve                            # sample library on the Tailscale IP, port 8099
+copro library h6                               # import takes from a mounted H6 card (tagged own)
 ```
 
 ## Licences

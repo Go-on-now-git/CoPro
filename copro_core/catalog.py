@@ -20,6 +20,7 @@ SOURCES = [  # (root, priority 1=best)
     (f"{HOME}/Samples/Cymatics", 1),
     (f"{HOME}/Samples/Phone-Packs", 1),
     (f"{HOME}/Samples/Gstompsound", 1),
+    (f"{HOME}/Samples/Drive-Pulls", 1),
     (f"{HOME}/Samples/MIDI", 3),
     (f"{HOME}/Samples/Fra", 3),
     (f"{HOME}/Studio/BeatLab/Kits", 9),

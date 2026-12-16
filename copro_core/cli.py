@@ -533,6 +533,23 @@ def cmd_index(a):
     return 0
 
 
+def cmd_library(a):
+    from . import library as L
+    if a.action == "serve":
+        return L.serve(a.host, a.port)
+    if a.action == "h6":
+        L.import_h6(log=say)
+        return 0
+    if a.action == "add":
+        for f in a.files:
+            say("added " + L.ingest_file(f))
+        return 0
+    if a.action == "reindex":
+        L.reindex_recorded(log=say)
+        return 0
+    return 1
+
+
 def cmd_taste(a):
     from . import taste as TS
     d = TS.run(log=say)
@@ -615,6 +632,12 @@ def main(argv=None):
     p = sp.add_parser("index", help="(re)build the sample catalog ~/Studio/CoPro/samples.db (incremental)")
     p.set_defaults(fn=cmd_index)
     sp.add_parser("taste", help="measure Justin's own masters -> ~/Studio/CoPro/taste.json").set_defaults(fn=cmd_taste)
+    p = sp.add_parser("library", help="sample library: serve (phone/web), h6 (import from H6 card), add <files>, reindex")
+    p.add_argument("action", choices=["serve", "h6", "add", "reindex"])
+    p.add_argument("files", nargs="*")
+    p.add_argument("--host")
+    p.add_argument("--port", type=int, default=8099)
+    p.set_defaults(fn=cmd_library)
     p = sp.add_parser("profile", help="reference profiling: build | show [NAME] | compare BEAT [--vs NAME]")
     p.add_argument("args", nargs=argparse.REMAINDER)
     p.set_defaults(fn=cmd_profile)

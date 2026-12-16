@@ -99,7 +99,7 @@ STYLES = {
         kicks=[[0, 7], [0, 11], [0, 6, 14], [0, 10], [0, 3, 13]],
         clap="always", ghosts=0.35, hats=dict(verse="drill", hook="drill16", roll="trap", ohat=[]),
         perc=dict(kind="rim", steps=[5, 13], level=2),
-        bass=dict(mode="808", inst="808", glide=0.65, octave=0.25, drive=2.0, harm=0.3, lo=29, hi=41),
+        bass=dict(mode="808", inst="808", glide=0.65, octave=0.1, drive=2.0, harm=0.3, lo=26, hi=38),
         progs=[[(0, "m", 2), (8, "M", 2), (5, "m", 2), (7, "7", 2)], [(0, "m", 2), (3, "M", 2), (8, "M", 2), (7, "m", 2)]],
         bridge_progs=[[(8, "M", 4), (7, "7", 4)]],
         chords=dict(inst=["strings"], rhythm="pad", center=60, max_notes=3),

@@ -1,0 +1,12 @@
+[Unit]
+Description=CoPro sample library (Tailscale-only, port 8099)
+After=network-online.target tailscaled.service
+
+[Service]
+ExecStart=/usr/bin/python3 /home/nsai/Studio/CoPro/copro library serve
+Restart=on-failure
+RestartSec=15
+Nice=10
+
+[Install]
+WantedBy=default.target

@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CoPro Library</title>
+<style>
+:root{--ink:#14161A;--char:#1A1D23;--bone:#F6F3EC;--stone:#8a8f98;--coral:#FF6155;--gold:#F2B01E;--line:#2a2e36}
+*{box-sizing:border-box}
+body{margin:0;background:var(--ink);color:var(--bone);font:15px/1.35 "Instrument Sans",system-ui,sans-serif}
+header{position:sticky;top:0;z-index:5;background:var(--ink);padding:10px 12px;border-bottom:1px solid var(--line)}
+h1{margin:0 0 8px;font:400 22px "Instrument Serif",Georgia,serif}
+h1 span{color:var(--coral);font-style:italic;font-size:14px;margin-left:8px}
+input,select,button{font:inherit;color:var(--bone);background:var(--char);border:1px solid var(--line);border-radius:8px;padding:9px 10px}
+#q{width:100%}
+.row{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.row select,.row input{flex:1 1 90px;min-width:0}
+button{cursor:pointer}button.pri{background:var(--coral);border-color:var(--coral);color:#14161A;font-weight:600}
+#meta{padding:8px 12px;color:var(--stone);font:12px "DM Mono",monospace}
+#list{padding:0 8px 80px}
+.it{display:grid;grid-template-columns:44px 1fr auto;gap:8px;align-items:center;padding:8px;border-bottom:1px solid var(--line)}
+.it.own{border-left:3px solid var(--gold)}
+.pl{width:44px;height:44px;padding:0;border-radius:50%;font-size:16px}
+.pl.on{background:var(--coral);color:#14161A}
+.nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sub{color:var(--stone);font:11px "DM Mono",monospace;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tag{display:inline-block;background:var(--char);border:1px solid var(--line);border-radius:5px;padding:0 5px;margin-right:4px;color:var(--bone)}
+.act{display:flex;gap:4px}.act button{padding:6px 9px;font-size:13px}
+#drop{margin:8px 12px;padding:14px;border:1px dashed var(--stone);border-radius:10px;text-align:center;color:var(--stone)}
+#drop.hot{border-color:var(--coral);color:var(--coral)}
+#simhead{padding:8px 12px;background:var(--char);display:none;align-items:center;justify-content:space-between}
+</style></head><body>
+<header>
+<h1>CoPro Library<span>tuned to 432</span></h1>
+<input id="q" type="search" placeholder="search: 808, kick, trap, Cmin, 140…" autocomplete="off">
+<div class="row">
+<select id="type"><option value="">all types</option></select>
+<select id="pack"><option value="">all packs</option></select>
+<input id="key" placeholder="key (C, F#m…)" >
+<input id="blo" type="number" placeholder="BPM min"><input id="bhi" type="number" placeholder="BPM max">
+<select id="own"><option value="">packs + mine</option><option value="1">mine only</option><option value="0">packs only</option></select>
+</div></header>
+<div id="simhead"><span id="simtxt"></span><button id="simx">back</button></div>
+<div id="drop">Drop audio here or <label style="color:var(--coral);text-decoration:underline"><input id="file" type="file" accept="audio/*" multiple hidden>pick files</label> to add your own recordings (tagged own, never used as source)</div>
+<div id="meta"></div><div id="list"></div>
+<audio id="au" preload="none"></audio>
+<script>
+const $=id=>document.getElementById(id),au=$("au");let cur=null,simMode=false,tm=null,lastQ=null;
+const esc=s=>String(s??"").replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
+async function J(u){const r=await fetch(u);return r.json()}
+async function init(){const f=await J("/api/facets");
+ Object.entries(f.types).sort((a,b)=>b[1]-a[1]).forEach(([t,n])=>$("type").append(new Option(`${t} (${n})`,t)));
+ Object.entries(f.packs).sort().forEach(([t,n])=>$("pack").append(new Option(`${t} (${n})`,t)));go()}
+function params(){const p=new URLSearchParams({q:$("q").value,type:$("type").value,pack:$("pack").value,key:$("key").value,own:$("own").value,limit:100});
+ if($("blo").value)p.set("bpm_lo",$("blo").value);if($("bhi").value)p.set("bpm_hi",$("bhi").value);return p}
+async function go(){simMode=false;$("simhead").style.display="none";const d=await J("/api/search?"+params());
+ $("meta").textContent=`${d.total} sounds${d.total>d.items.length?` (showing ${d.items.length})`:""}`;render(d.items)}
+function render(items){const L=$("list");L.replaceChildren();items.forEach(s=>{
+ const e=document.createElement("div");e.className="it"+(s.own?" own":"");
+ const play=s.ext===".mid"||s.ext===".midi"?"":`<button class="pl" data-id="${s.id}">▶</button>`;
+ const bits=[s.type,s.bpm?Math.round(s.bpm)+" bpm":"",s.key||"",s.dur?s.dur.toFixed(1)+"s":"",s.pack].filter(Boolean).map(t=>`<span class="tag">${esc(t)}</span>`).join("");
+ e.innerHTML=(play||'<div></div>')+`<div style="min-width:0"><div class="nm">${esc(s.name)}</div><div class="sub">${bits}</div></div>
+ <div class="act"><button data-sim="${s.id}" title="similar sounds">≈</button><a href="/dl?id=${s.id}"><button>⬇</button></a></div>`;
+ e.draggable=true;e.addEventListener("dragstart",ev=>{const u=location.origin+"/dl?id="+s.id;
+  ev.dataTransfer.setData("text/uri-list",u);ev.dataTransfer.setData("text/plain",u);
+  ev.dataTransfer.setData("DownloadURL",`audio/wav:${s.name}${s.ext}:${u}`)});
+ L.append(e)})}
+$("list").onclick=e=>{const b=e.target.closest("button");if(!b)return;
+ if(b.dataset.id){const id=b.dataset.id;if(cur===id&&!au.paused){au.pause();b.classList.remove("on");b.textContent="▶";return}
+  document.querySelectorAll(".pl.on").forEach(x=>{x.classList.remove("on");x.textContent="▶"});
+  cur=id;au.src="/audio?id="+id;au.play();b.classList.add("on");b.textContent="■";au.onended=()=>{b.classList.remove("on");b.textContent="▶"}}
+ if(b.dataset.sim)sim(b.dataset.sim)};
+async function sim(id){const d=await J("/api/similar?id="+id);simMode=true;$("simhead").style.display="flex";
+ $("simtxt").textContent="Similar to: "+d.ref.name;$("meta").textContent=`${d.items.length} closest ${d.ref.type} sounds (by tone, length, level, key, tempo)`;render([d.ref,...d.items]);scrollTo(0,0)}
+$("simx").onclick=go;
+["q","key","blo","bhi"].forEach(i=>$(i).oninput=()=>{clearTimeout(tm);tm=setTimeout(go,250)});
+["type","pack","own"].forEach(i=>$(i).onchange=go);
+async function up(files){for(const f of files){$("meta").textContent="uploading "+f.name+"…";
+ const r=await fetch("/api/upload",{method:"POST",headers:{"X-Filename":f.name},body:f});const j=await r.json();
+ $("meta").textContent=j.ok?`added ${f.name} -> ${j.stored}`:("error: "+j.error)}$("own").value="1";go()}
+$("file").onchange=e=>up(e.target.files);
+const dz=$("drop");["dragenter","dragover"].forEach(t=>dz.addEventListener(t,e=>{e.preventDefault();dz.classList.add("hot")}));
+["dragleave","drop"].forEach(t=>dz.addEventListener(t,e=>{e.preventDefault();dz.classList.remove("hot")}));
+dz.addEventListener("drop",e=>{if(e.dataTransfer.files.length)up(e.dataTransfer.files)});
+init();
+</script></body></html>
