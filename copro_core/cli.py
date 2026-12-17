@@ -550,6 +550,12 @@ def cmd_library(a):
     return 1
 
 
+def cmd_listing(a):
+    from . import listing as LS
+    LS.build(vault=not a.no_vault, log=say)
+    return 0
+
+
 def cmd_taste(a):
     from . import taste as TS
     d = TS.run(log=say)
@@ -632,6 +638,9 @@ def main(argv=None):
     p = sp.add_parser("index", help="(re)build the sample catalog ~/Studio/CoPro/samples.db (incremental)")
     p.set_defaults(fn=cmd_index)
     sp.add_parser("taste", help="measure Justin's own masters -> ~/Studio/CoPro/taste.json").set_defaults(fn=cmd_taste)
+    p = sp.add_parser("listing", help="Nu-B beat catalogue: CSV + MD + vault notes with PRO/ISRC/splits fields")
+    p.add_argument("--no-vault", action="store_true")
+    p.set_defaults(fn=cmd_listing)
     p = sp.add_parser("library", help="sample library: serve (phone/web), h6 (import from H6 card), add <files>, reindex")
     p.add_argument("action", choices=["serve", "h6", "add", "reindex"])
     p.add_argument("files", nargs="*")
