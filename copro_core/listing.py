@@ -14,7 +14,7 @@ OUT = os.path.expanduser("~/Studio/CoPro/catalog")
 VAULT = os.path.expanduser("~/Obsidian Vault/04 Creative & Music/Beats")
 SKIP = re.compile(r"^(test-|rec-test|vox-test)")
 OWN = ("NSAI", "Gstompsound", "CoPro synth")      # yours or agent-made: no third-party licence to confirm
-RIGHTS_DEFAULT = dict(status="draft", channel="unassigned", pro="", publisher="", writer_ipi="", splits_signed=False, isrc="", iswc="",
+RIGHTS_DEFAULT = dict(status="draft", channel="unassigned", artist="Mr. NSA", master_owner="Not So Holdings LLC", pro="", publisher="", writer_ipi="", splits_signed=False, isrc="", iswc="",
                       mlc_registered=False, soundexchange_registered=False, content_id="do not register (non-exclusive leases)",
                       price_lease="", price_exclusive="", notes="")
 PRODUCER, LABEL = "Nu-B", "NSAMG"

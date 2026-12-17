@@ -1,0 +1,8 @@
+[Unit]
+Description=Nu-B nightly beat batch
+
+[Service]
+Type=oneshot
+ExecStart=%h/Studio/CoPro/batch.sh 12
+Nice=10
+TimeoutStartSec=4h
